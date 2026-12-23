@@ -155,3 +155,5 @@ dialog p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 /* testo allineato alla colonna della foto di apertura */
 @media(min-width:721px){.first+.story{width:min(100%,calc(max(calc(100svh - 250px),60svh)*1.5 + 2*var(--g)));margin-inline:auto}}
 @media(max-width:400px){.works div{flex-wrap:wrap;gap:2px 16px}}
+.addr a,.links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:0 28px}
