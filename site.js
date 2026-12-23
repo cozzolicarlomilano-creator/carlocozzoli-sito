@@ -8,7 +8,7 @@
       i = (n + b.length) % b.length;
       im.src = b[i].dataset.full;
       im.alt = b[i].querySelector('img').alt;
-      p.textContent = `${i + 1} / ${b.length}   ${b[i].parentNode.querySelector('figcaption')?.textContent || ''}`;
+      p.textContent = `${i + 1} / ${b.length}   ${b[i].parentNode.querySelector('figcaption')?.dataset.t || ''}`;
     };
     b.forEach((x, n) => x.addEventListener('click', () => { go(n); d.showModal(); }));
     d.querySelector('.prev').onclick = () => go(i - 1);
