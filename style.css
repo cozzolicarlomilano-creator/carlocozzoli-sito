@@ -110,7 +110,7 @@ footer span{margin-left:0;width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
 
 /* MOSTRA: una foto alla volta, sempre intera. --r = larghezza/altezza, --h = altezza massima */
-.show{--h:max(calc(100svh - 150px),72svh);--sp:clamp(84px,17svh,190px);display:grid;gap:var(--sp);padding:0 var(--g)}
+.show{--h:max(calc(100svh - 150px),72svh);--sp:clamp(36px,7.5svh,84px);display:grid;gap:var(--sp);padding:0 var(--g)}
 .show figure,.open{width:min(100%,calc(var(--h)*var(--r)));margin-inline:auto}
 .show button,.open button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .show figcaption{margin-top:14px;max-width:44em}
@@ -132,9 +132,9 @@ dialog button:hover{background:none;color:#fff;text-decoration:underline;text-un
 dialog :focus-visible{outline-color:#fff}
 
 @media(max-width:720px){
-.show{padding:0;--sp:64px}
+.show{padding:0;--sp:30px}
 .show figcaption{padding:0 var(--g);margin-top:10px}
-.pair{flex-direction:column;gap:64px;width:100%}
+.pair{flex-direction:column;gap:30px;width:100%}
 .pair figure{width:min(100%,calc(var(--h)*var(--r)));margin-inline:auto;flex:none}
 .first{padding:0}.open{width:100%}.open h1,.open .meta,.open .cap{padding:0 var(--g)}
 .open h1{font-size:clamp(40px,12.5vw,64px)}
@@ -152,14 +152,6 @@ dialog p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .page:has(+.show) h1{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 .page+.show>figure:first-child{--h:max(calc(100svh - 190px),66svh)}
 
-/* miniature: le altre foto del reportage */
-.all{padding:clamp(80px,14svh,160px) var(--g) 0}
-.all h2{font-size:22px;letter-spacing:-.015em}
-.all div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,190px),1fr));gap:clamp(6px,.9vw,14px);margin-top:18px}
-.all button{display:block;padding:0;border:0;background:none;cursor:zoom-in}
-.all img{aspect-ratio:3/2;object-fit:contain}
-.all button:hover img{opacity:.8}
-.all+.credit{padding-top:36px;text-align:center}
 /* testo allineato alla colonna della foto di apertura */
 @media(min-width:721px){.first+.story{width:min(100%,calc(max(calc(100svh - 250px),60svh)*1.5 + 2*var(--g)));margin-inline:auto}}
 @media(max-width:400px){.works div{flex-wrap:wrap;gap:2px 16px}}
