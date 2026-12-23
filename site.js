@@ -1,6 +1,6 @@
 {
   const d = document.querySelector('dialog');
-  const b = [...document.querySelectorAll('.seq button')];
+  const b = [...document.querySelectorAll('button[data-full]')];
   if (d && b.length) {
     let i = 0, sx = 0;
     const im = d.querySelector('img'), p = d.querySelector('p');
@@ -8,8 +8,11 @@
       i = (n + b.length) % b.length;
       im.src = b[i].dataset.full;
       im.alt = b[i].querySelector('img').alt;
-      p.textContent = `${i + 1} / ${b.length}   ${b[i].parentNode.querySelector('figcaption')?.dataset.t || ''}`;
+      p.textContent = `${i + 1} / ${b.length}   ${(b[i].dataset.t ?? b[i].parentNode.querySelector('[data-t]')?.dataset.t) || ''}`;
+      [1, -1].forEach(k => { new Image().src = b[(i + k + b.length) % b.length].dataset.full; });
     };
+    // clic sulla meta' destra: avanti; sulla meta' sinistra: indietro
+    im.addEventListener('click', e => go(i + (e.clientX > innerWidth / 2 ? 1 : -1)));
     b.forEach((x, n) => x.addEventListener('click', () => { go(n); d.showModal(); }));
     d.querySelector('.prev').onclick = () => go(i - 1);
     d.querySelector('.fwd').onclick = () => go(i + 1);
