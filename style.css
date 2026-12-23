@@ -11,6 +11,10 @@ h1,h2,p,figure,dl,dd{margin:0;padding:0}
 h1,h2{line-height:1.02;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:12px;z-index:9}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--g)}
+header{position:sticky;top:0;z-index:5;background:#fff;transition:transform .28s ease}
+header.up{transform:translateY(-101%)}
+header:focus-within{transform:none}
+html{scroll-padding-top:72px}
 header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header .n{font-weight:700;letter-spacing:-.01em}
 nav{display:flex;gap:clamp(16px,2.4vw,32px)}
@@ -103,4 +107,4 @@ dialog .bar{flex-wrap:wrap}dialog p{flex:1 0 100%}
 footer span{margin-left:0;width:100%}
 }
 @media(max-width:360px){.home h1{font-size:16vw}nav{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
