@@ -22,7 +22,13 @@ nav [aria-current]{color:var(--red)}
 
 /* Home */
 .home h1{font-size:17vw;line-height:.86;letter-spacing:-.055em;padding:clamp(8px,2vw,28px) var(--g) clamp(16px,2vw,30px);margin-left:-.04em;white-space:nowrap}
-.hero img{height:min(84svh,66vw);min-height:300px;object-fit:cover;object-position:56% 18%}
+.hero{position:relative;height:min(84svh,66vw);min-height:300px;overflow:hidden;background:#111}
+.hero img{position:absolute;inset:0;height:100%;object-fit:cover;background:none;opacity:0;visibility:hidden;transition:opacity 0s .5s,visibility 0s .5s}
+.hero .on{opacity:1;visibility:visible;z-index:1;transition:opacity .5s}
+.now{display:flex;justify-content:flex-end;align-items:flex-start;gap:20px;font-size:15px;line-height:1.4}
+.now a{text-decoration:none;text-align:right}.now b,.now span{display:block}.now span{color:var(--soft)}
+.now button{order:1;min-height:44px;margin:-10px 0 0;padding:0;border:0;background:none;font:inherit;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-width:3.6em;text-align:right}
+.now button:hover{color:var(--red)}
 .lead{display:grid;grid-template-columns:2fr 1fr;gap:var(--g);padding:16px var(--g) clamp(56px,8vw,120px)}
 .lead .say{font-size:clamp(22px,2.7vw,38px);line-height:1.2;letter-spacing:-.015em;max-width:24em;text-wrap:pretty}
 .cap{font-size:14px;line-height:1.45;color:var(--soft)}
@@ -103,12 +109,12 @@ dialog button:hover{background:#fff;color:#000}
 @media(max-width:720px){
 .lead,.intro,.rows,.prints article{grid-template-columns:minmax(0,1fr)}
 .seq figure{grid-column:1/-1}.works img{aspect-ratio:3/2}.bust{width:62vw}
-.hero img{height:62svh}.cover img{height:calc(82svh - 64px)}header{gap:10px}nav{gap:clamp(9px,3vw,16px);font-size:15px}header .n{white-space:nowrap}
+.hero{height:62svh}.now{justify-content:space-between;order:-1}.now a{text-align:left}.cover img{height:calc(82svh - 64px)}header{gap:10px}nav{gap:clamp(9px,3vw,16px);font-size:15px}header .n{white-space:nowrap}
 dialog .bar{flex-wrap:wrap}dialog p{flex:1 0 100%}
 footer span{margin-left:0;width:100%}
 }
 @media(max-width:360px){.home h1{font-size:15vw}nav{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header,.hero img,.hero .on{transition:none}}
 
 /* MOSTRA: una foto alla volta, sempre intera. --r = larghezza/altezza, --h = altezza massima */
 .show{--h:max(calc(100svh - 150px),72svh);--sp:clamp(36px,7.5svh,84px);display:grid;gap:var(--sp);padding:0 var(--g)}

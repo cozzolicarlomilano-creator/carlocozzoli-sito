@@ -41,3 +41,35 @@
     last = y;
   }, { passive: true });
 }
+{
+  // galleria della home: una foto ogni 2 secondi, si ferma con Pause, fuori schermo o se la persona ha ridotto le animazioni
+  const f = [...document.querySelectorAll('.hero img')], n = document.querySelector('.now');
+  if (f.length > 1 && n) {
+    const a = n.querySelector('a'), b = n.querySelector('button');
+    let i = 0, stop = matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, busy = false;
+    const load = x => {
+      if (x.dataset.src) { x.srcset = x.dataset.srcset; x.src = x.dataset.src; delete x.dataset.src; }
+      return x.decode();
+    };
+    const label = () => { b.textContent = stop ? 'Play' : 'Pause'; };
+    const next = async () => {
+      if (stop || !seen || busy || document.hidden) return;
+      busy = true;
+      const k = (i + 1) % f.length;
+      try {
+        await load(f[k]);
+        if (!stop) {
+          f[i].classList.remove('on'); f[k].classList.add('on'); i = k;
+          a.href = f[k].dataset.h; a.children[0].textContent = f[k].dataset.t; a.children[1].textContent = f[k].dataset.l;
+          load(f[(k + 1) % f.length]).catch(() => {});
+        }
+      } catch { f.splice(k, 1); if (k < i) i--; }
+      busy = false;
+    };
+    b.hidden = false; label();
+    b.onclick = () => { stop = !stop; label(); };
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(f[0].parentNode);
+    if (!stop) addEventListener('load', () => load(f[1]).catch(() => {}));
+    setInterval(next, 2000);
+  }
+}
