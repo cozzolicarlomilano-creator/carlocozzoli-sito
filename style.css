@@ -164,3 +164,12 @@ dialog p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 @media(max-width:400px){.works div{flex-wrap:wrap;gap:2px 16px}}
 .addr a,.links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .links{display:flex;flex-wrap:wrap;gap:0 28px}
+
+/* pagine pubblicate */
+.pub{padding:clamp(28px,4vw,56px) var(--g) 0;display:grid;gap:clamp(20px,2.4vw,40px)}
+.pub>div{display:flex;gap:clamp(12px,1.6vw,26px);align-items:flex-start}
+.pub figure{margin:0;flex:var(--r) 1 0;min-width:0}
+.pub button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pub img{width:100%;height:auto;outline:1px solid rgb(0 0 0/.12);outline-offset:-1px}
+.pub .cap{margin-top:8px}
+@media(max-width:720px){.pub>div{flex-wrap:wrap;gap:18px 12px}.pub .larga{flex:0 0 100%}.pub .alta{flex:0 0 calc(50% - 6px)}}
