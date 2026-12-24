@@ -102,6 +102,7 @@
   let last = Math.max(0, scrollY);
   addEventListener('scroll', () => {
     const y = Math.max(0, scrollY);
+    document.body.classList.toggle('giu', y > 110);
     if (y < 80) h.classList.remove('up');
     else if (Math.abs(y - last) < 8) return;
     else h.classList.toggle('up', y > last);
@@ -141,7 +142,7 @@
   }
 }
 {
-  // telefono: a che punto sono della storia, e ritorno in alto. Compare solo mentre si scorre
+  // a che punto sono della storia, e ritorno in alto. Compare solo mentre si scorre
   const f = [...document.querySelectorAll('main button[data-full]')];
   if (f.length > 20 && document.querySelector('.show')) {
     const c = document.createElement('button');
@@ -159,7 +160,7 @@
       clearTimeout(t);
       t = setTimeout(() => c.classList.remove('on'), 2500);
     };
-    addEventListener('scroll', () => { if (!att && innerWidth <= 720) { att = true; requestAnimationFrame(agg); } }, { passive: true });
+    addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(agg); } }, { passive: true });
     c.onclick = () => scrollTo({ top: 0, behavior: 'instant' });
   }
 }
