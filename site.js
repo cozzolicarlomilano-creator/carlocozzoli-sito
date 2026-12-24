@@ -42,7 +42,7 @@
   }, { passive: true });
 }
 {
-  // galleria della home: una foto ogni 2 secondi, si ferma con Pause, fuori schermo o se la persona ha ridotto le animazioni
+  // galleria della home: una foto ogni 4 secondi, si ferma con Pause, fuori schermo o se la persona ha ridotto le animazioni
   const f = [...document.querySelectorAll('.hero img')], n = document.querySelector('.now');
   if (f.length > 1 && n) {
     const a = n.querySelector('a'), b = n.querySelector('button');
@@ -70,6 +70,6 @@
     b.onclick = () => { stop = !stop; label(); };
     new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(f[0].parentNode);
     if (!stop) addEventListener('load', () => load(f[1]).catch(() => {}));
-    setInterval(next, 2000);
+    setInterval(next, 4000);
   }
 }
