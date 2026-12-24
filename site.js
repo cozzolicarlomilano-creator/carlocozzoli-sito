@@ -12,7 +12,19 @@
       [1, -1].forEach(k => { new Image().src = b[(i + k + b.length) % b.length].dataset.full; });
     };
     // clic sulla meta' destra: avanti; sulla meta' sinistra: indietro
-    im.addEventListener('click', e => go(i + (e.clientX > innerWidth / 2 ? 1 : -1)));
+    // al computer: clic sul nero attorno alla foto chiude
+    const mouse = matchMedia('(hover:hover) and (pointer:fine)');
+    const fuori = e => {
+      if (!mouse.matches || !im.naturalWidth) return false;
+      const r = im.getBoundingClientRect(), c = getComputedStyle(im), n = k => parseFloat(c[k]) || 0;
+      const x = r.left + n('paddingLeft'), y = r.top + n('paddingTop');
+      const w = r.width - n('paddingLeft') - n('paddingRight'), h = r.height - n('paddingTop') - n('paddingBottom');
+      const z = Math.min(w / im.naturalWidth, h / im.naturalHeight);
+      return Math.abs(e.clientX - x - w / 2) > im.naturalWidth * z / 2 || Math.abs(e.clientY - y - h / 2) > im.naturalHeight * z / 2;
+    };
+    im.addEventListener('mousemove', e => { im.style.cursor = fuori(e) ? 'zoom-out' : ''; });
+    im.addEventListener('click', e => (fuori(e) ? d.close() : go(i + (e.clientX > innerWidth / 2 ? 1 : -1))));
+    d.addEventListener('click', e => { if (mouse.matches && (e.target === d || e.target.className === 'bar')) d.close(); });
     b.forEach((x, n) => x.addEventListener('click', () => { go(n); d.showModal(); }));
     d.querySelector('.prev').onclick = () => go(i - 1);
     d.querySelector('.fwd').onclick = () => go(i + 1);
