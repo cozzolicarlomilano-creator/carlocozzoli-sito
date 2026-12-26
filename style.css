@@ -214,3 +214,5 @@ dialog .x::before{content:"\00d7";font-size:36px;line-height:44px;font-weight:30
 .home .works{grid-area:3/1/4/3;margin-top:clamp(56px,8vw,120px)}
 }
 .text .addr+.addr{margin-top:0}
+.evento{margin:clamp(20px,2.4vw,36px) 0 0;max-width:460px}.evento img{display:block;width:100%;height:auto}.evento .cap{margin-top:8px}
+@media(max-width:720px){.evento{max-width:none;margin-bottom:8px}}
