@@ -213,3 +213,4 @@ dialog .x::before{content:"\00d7";font-size:36px;line-height:44px;font-weight:30
 .now{justify-content:space-between}.now a{text-align:left}
 .home .works{grid-area:3/1/4/3;margin-top:clamp(56px,8vw,120px)}
 }
+.text .addr+.addr{margin-top:0}
