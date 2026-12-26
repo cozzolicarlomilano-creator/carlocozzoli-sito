@@ -136,7 +136,8 @@
         await load(f[k]);
         if (!stop) {
           f[i].classList.remove('on'); f[k].classList.add('on'); i = k;
-          a.href = f[k].dataset.h; a.children[0].textContent = f[k].dataset.t; a.children[1].textContent = f[k].dataset.l;
+          if (f[k].dataset.h) a.href = f[k].dataset.h; else a.removeAttribute('href');
+          a.children[0].textContent = f[k].dataset.t; a.children[1].textContent = f[k].dataset.l;
           load(f[(k + 1) % f.length]).catch(() => {});
         }
       } catch { f.splice(k, 1); if (k < i) i--; }
