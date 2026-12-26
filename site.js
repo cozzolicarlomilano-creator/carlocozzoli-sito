@@ -1,17 +1,22 @@
 {
   const d = document.querySelector('dialog');
-  const b = [...document.querySelectorAll('button[data-full]')];
+  // nella home le foto sono quelle della galleria in alto, aperte da un solo pulsante che le copre
+  const apri = document.querySelector('.hero .apri');
+  const hero = apri ? [...document.querySelectorAll('.hero img')] : [];
+  const b = apri
+    ? hero.map(x => ({ el: apri, full: (x.dataset.src || x.getAttribute('src')).replace(/-\d+\.webp$/, '-2000.webp'), alt: x.alt, t: `${x.dataset.t}. ${x.dataset.l}` }))
+    : [...document.querySelectorAll('button[data-full]')].map(x => ({ el: x, full: x.dataset.full, alt: x.querySelector('img').alt, t: x.dataset.t ?? x.parentNode.querySelector('[data-t]')?.dataset.t }));
   if (d && b.length) {
     let i = 0, sx = 0;
     const im = d.querySelector('img'), p = d.querySelector('p');
     const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
     // in verticale sul telefono basta la foto da 1400: pesa meno della meta'
-    const file = k => (innerWidth <= 720 ? b[k].dataset.full.replace('-2000.', '-1400.') : b[k].dataset.full);
+    const file = k => (innerWidth <= 720 ? b[k].full.replace('-2000.', '-1400.') : b[k].full);
     const go = n => {
       i = (n + b.length) % b.length;
       im.src = file(i);
-      im.alt = b[i].querySelector('img').alt;
-      p.textContent = `${i + 1} / ${b.length}   ${(b[i].dataset.t ?? b[i].parentNode.querySelector('[data-t]')?.dataset.t) || ''}`;
+      im.alt = b[i].alt;
+      p.textContent = `${i + 1} / ${b.length}   ${b[i].t || ''}`;
       [1, -1].forEach(k => { new Image().src = file((i + k + b.length) % b.length); });
     };
     // clic sulla meta' destra: avanti; sulla meta' sinistra: indietro
@@ -27,7 +32,10 @@
     im.addEventListener('mousemove', e => { im.style.cursor = fuori(e) ? 'zoom-out' : ''; });
     im.addEventListener('click', e => (fuori(e) ? d.close() : go(i + (e.clientX > innerWidth / 2 ? 1 : -1))));
     d.addEventListener('click', e => { if (e.target === d || e.target.className === 'bar') d.close(); });
-    b.forEach((x, n) => x.addEventListener('click', () => { go(n); d.showModal(); }));
+    if (apri) {
+      apri.hidden = false;
+      apri.onclick = () => { go(Math.max(0, hero.findIndex(x => x.classList.contains('on')))); d.showModal(); };
+    } else b.forEach((x, n) => x.el.addEventListener('click', () => { go(n); d.showModal(); }));
     d.querySelector('.prev').onclick = () => go(i - 1);
     d.querySelector('.fwd').onclick = () => go(i + 1);
     d.querySelector('.x').onclick = () => d.close();
@@ -93,7 +101,7 @@
     im.addEventListener('load', () => {
       if (d.open && innerWidth <= 720 && innerHeight > innerWidth && im.naturalWidth > im.naturalHeight) invita();
     });
-    d.addEventListener('close', () => { metti(0, 0); gira.classList.remove('on'); b[i].focus(); });
+    d.addEventListener('close', () => { metti(0, 0); gira.classList.remove('on'); b[i].el.focus(); });
   }
 }
 {
@@ -121,7 +129,7 @@
     };
     const label = () => { b.textContent = stop ? 'Play' : 'Pause'; };
     const next = async () => {
-      if (stop || !seen || busy || document.hidden) return;
+      if (stop || !seen || busy || document.hidden || document.querySelector('dialog[open]')) return;
       busy = true;
       const k = (i + 1) % f.length;
       try {
