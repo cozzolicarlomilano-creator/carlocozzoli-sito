@@ -21,10 +21,12 @@ nav{display:flex;gap:clamp(16px,2.4vw,32px)}
 nav [aria-current]{color:var(--red)}
 
 /* Home */
-.home h1{font-size:17vw;line-height:.86;letter-spacing:-.055em;padding:clamp(8px,2vw,28px) var(--g) clamp(16px,2vw,30px);margin-left:-.04em;white-space:nowrap}
+.home h1{font-size:11vw;font-weight:600;line-height:.95;letter-spacing:-.04em;padding:clamp(8px,2vw,28px) var(--g) clamp(16px,2vw,30px);margin-left:-.04em;white-space:nowrap}
 .hero{position:relative;height:min(84svh,66vw);min-height:300px;overflow:hidden;background:#111}
 .hero img{position:absolute;inset:0;height:100%;object-fit:cover;background:none;opacity:0;visibility:hidden;transition:opacity 0s .5s,visibility 0s .5s}
 .hero .on{opacity:1;visibility:visible;z-index:1;transition:opacity .5s}
+.hero .apri{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.hero .apri:focus-visible{outline-color:#fff;outline-offset:-6px}
 .now{display:flex;justify-content:flex-end;align-items:flex-start;gap:20px;font-size:15px;line-height:1.4}
 .now a{text-decoration:none;text-align:right}.now b,.now span{display:block}.now span{color:var(--soft)}
 .now button{order:1;min-height:44px;margin:-10px 0 0;padding:0;border:0;background:none;font:inherit;color:var(--soft);cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-width:3.6em;text-align:right}
@@ -109,6 +111,7 @@ dialog button:hover{background:#fff;color:#000}
 @media(max-width:720px){
 .lead,.intro,.rows,.prints article{grid-template-columns:minmax(0,1fr)}
 .seq figure{grid-column:1/-1}.works img{aspect-ratio:3/2}.bust{width:62vw}
+.home h1{font-size:17vw;font-weight:700;line-height:.86;letter-spacing:-.055em}
 .hero{height:62svh}.now{justify-content:space-between;order:-1}.now a{text-align:left}.cover img{height:calc(82svh - 64px)}header{gap:10px}nav{gap:clamp(9px,3vw,16px);font-size:15px}header .n{white-space:nowrap}
 dialog .bar{flex-wrap:wrap}dialog p{flex:1 0 100%}
 footer span{margin-left:0;width:100%}
@@ -193,7 +196,7 @@ dialog .x::before{content:"\00d7";font-size:36px;line-height:44px;font-weight:30
 
 /* computer: nella home il nome sta sulla riga del menu, e foto, titolo e luogo entrano nella prima schermata */
 @media(min-width:721px){
-.home{--n:clamp(56px,min(7.4vw,12svh),150px)}
+.home{--n:clamp(46px,min(6vw,10svh),120px)}
 .home h1{position:relative;z-index:6;width:fit-content;font-size:var(--n);padding-block:14px 18px;margin-top:-64px}
 .home:not(.giu) header .n{visibility:hidden}
 .hero{height:clamp(300px,calc(100svh - var(--n)*.86 - 32px - 92px),66vw)}
@@ -205,7 +208,7 @@ dialog .x::before{content:"\00d7";font-size:36px;line-height:44px;font-weight:30
 }
 /* computer: la foto della galleria e' sempre intera (3:2), a destra; nome, frase, titolo e luogo stanno accanto */
 @media(min-width:1000px) and (min-height:481px){
-.home main{--w:min(70vw,calc((100svh - 88px)*1.5));--n:min(calc((100vw - var(--w) - 2*var(--g))/3.2),200px);display:grid;grid-template-columns:minmax(0,1fr) var(--w);grid-template-rows:auto 1fr auto}
+.home main{--w:min(70vw,calc((100svh - 88px)*1.5));--n:min(calc((100vw - var(--w) - 2*var(--g))/3.9),160px);display:grid;grid-template-columns:minmax(0,1fr) var(--w);grid-template-rows:auto 1fr auto}
 .home h1{grid-area:1/1;margin-top:0;padding-block:0;white-space:normal;line-height:.88;width:auto}
 .hero{grid-area:1/2/3/3;height:auto;min-height:0;aspect-ratio:3/2}
 .home .lead{grid-area:2/1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,3svh,36px) var(--g) 0}
