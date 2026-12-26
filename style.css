@@ -287,3 +287,21 @@ body.film{--ink:#f1efea;--soft:#a5a19a;--red:#e8604f;background:#000}
 @keyframes affiora{from{opacity:0}to{opacity:1}}
 @keyframes cartello{0%,100%{opacity:0}28%,68%{opacity:1}}
 @media(max-width:720px){.film .atto .show{--sp:16svh}.film .atto .pair{gap:16svh}.cartello{min-height:88svh}}
+
+/* stampe: una parete chiara da galleria, cornici nere come quelle vere */
+.stampe{margin-top:clamp(72px,10vw,150px);padding:clamp(64px,8vw,130px) clamp(20px,5.5vw,96px) clamp(72px,9vw,140px);background:linear-gradient(#f1efea,#f7f6f3)}
+.stampe h2{font-size:clamp(40px,6.4vw,104px);font-weight:600;letter-spacing:-.045em;line-height:.95}
+.stampe>.what{margin-top:clamp(20px,2.2vw,32px);max-width:36em;text-wrap:pretty}.stampe>.cap{margin-top:12px;max-width:44em}
+.griglia{margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(64px,7vw,116px) clamp(36px,5vw,88px)}
+.griglia button{display:block;width:100%;padding:var(--c);border:0;cursor:zoom-in;margin-bottom:30px;
+background:linear-gradient(135deg,#34322f,#141312 22% 78%,#000);
+box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3),0 18px 30px -10px rgb(40 34 24/.42);transition:transform .5s,box-shadow .5s}
+.griglia button span{display:block;position:relative}
+.griglia button span::after{content:"";position:absolute;inset:0;box-shadow:inset 0 3px 7px rgb(0 0 0/.5),inset 0 0 0 1px rgb(0 0 0/.55)}
+.griglia h4{margin:0;font-size:17px;font-weight:600;line-height:1.35;text-wrap:pretty}
+.griglia .cap,.griglia .mis{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.griglia .fine{display:flex;align-items:center;gap:22px;margin-top:4px;font-size:15px}
+.griglia a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:600;text-decoration:none}.griglia a:hover{text-decoration:underline}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.griglia button:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.25),0 30px 42px -14px rgb(40 34 24/.45)}}
+@media(max-width:1000px){.griglia{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.griglia{grid-template-columns:minmax(0,1fr);gap:60px}.griglia button{margin-bottom:24px}}
