@@ -219,3 +219,71 @@ dialog .x::before{content:"\00d7";font-size:36px;line-height:44px;font-weight:30
 .text .addr+.addr{margin-top:0}
 .evento{margin:clamp(20px,2.4vw,36px) 0 0;max-width:460px}.evento img{display:block;width:100%;height:auto}.evento .cap{margin-top:8px}
 @media(max-width:720px){.evento{max-width:none;margin-bottom:8px}}
+
+/* mappe nei reportage: carta chiarissima, linee sottili, rosso solo dove siamo */
+.mp{display:block;width:100%;font-family:inherit;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000),linear-gradient(#0000,#000 12% 88%,#0000);mask-composite:intersect}
+.mp path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.terra path{fill:#f6f5f2;stroke:#d9d6cf;stroke-width:.8}
+.terra .qui{fill:#eae7e0;stroke:#a7a297}
+.stati{fill:none;stroke:#fff;stroke-width:.8}
+.acqua{fill:#fff}.fiume{fill:none;stroke:#fff;stroke-width:1.6}
+.rosso{fill:var(--red)}
+.mp text{fill:#8b867b;stroke:none}.mp .pa,.mp .m{text-anchor:middle}
+.mp .io{fill:var(--ink)}.mp .qua{fill:var(--red);font-weight:600;}
+.mp .ci text{fill:var(--ink);font-weight:600;transition:fill 1.4s}.mp .ci circle{fill:var(--ink)}
+.mp .bi text,.mp .bi circle,.mp .ci.g text,.mp .ci.g circle{fill:#fff}.mare{fill:#fff}
+.mp .st{font-size:.9em}
+.mp .det,.mp .largo{transition:opacity .9s}.mp .det{opacity:0}.mp.qui .det{opacity:1}.mp.qui .largo{opacity:0}
+.ds{fill:#cbc4b6;stroke:#fff;stroke-width:1;transition:fill 1.4s}.ds.g{fill:var(--red)}.ds.c{fill:#dda097}
+.dove{margin:0}.dove .mp{aspect-ratio:1.15}
+.ctx{width:100%;margin-block:clamp(0px,4svh,44px)}
+.ctx h2{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.025em;line-height:1.12;margin:0}
+.ctx h3{font-size:18px;line-height:1.25;margin:10px 0 0}
+.tot{margin:6px 0 0;font-size:16px;line-height:1.45;max-width:25em}
+.tot b{display:block;font-size:clamp(34px,3.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.ctx>.cap{margin:26px 0 0}
+.uno{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,25vw,380px);column-gap:clamp(28px,4vw,64px);align-items:center}
+.uno .mp{height:min(74svh,46vw)}.uno>.cap{grid-column:1/-1}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 22px;font-size:14px;color:var(--soft)}
+.leg span{display:flex;align-items:center;gap:6px}.leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:#cbc4b6}
+.leg .g::before{background:var(--red)}.leg .c::before{background:#dda097}
+.ctx ol{list-style:none;margin:0;padding:0}
+.ctx ol button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-size:18px;font-weight:600;text-align:left;color:#8b867b;cursor:pointer;transition:color .5s}
+.ctx ol button:hover{color:var(--ink)}.ctx ol [aria-current]{color:var(--ink)}
+.ctx ol p{display:none;margin:0 0 14px;font-size:16px;line-height:1.5}.ctx ol [aria-current]+p{display:block}
+.uno ol{min-height:15.5em}.uno .tot{margin-top:14px}
+.cop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:10px}
+.cop .mp{height:min(54svh,34vw)}
+@media(min-width:721px){.story:has(.dove){display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,29vw,430px);column-gap:clamp(24px,3vw,48px);align-items:center}
+.story .dove{grid-area:1/2/3/3}.story:has(.dove) details{align-self:start}.story:has(details[open]) details{grid-column:1/-1;grid-row:3}}
+@media(max-width:720px){
+.dove{margin:14px calc(var(--g)*-1) 0}.dove .mp{aspect-ratio:1.35}
+.ctx h2,.ctx h3,.ctx .tot,.ctx .lato,.ctx>.cap{padding-inline:var(--g)}.lato h2,.lato .tot{padding-inline:0!important}
+.uno{display:block}.uno .mp{height:108vw}.lato{margin-top:14px}
+.uno ol{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;grid-template-rows:auto auto;min-height:9.4em;align-content:start}
+.uno ol li{display:contents}.uno ol button{width:auto;font-size:15px;grid-row:1}.uno ol p{grid-row:2;grid-column:1/-1}
+.cop{grid-template-columns:minmax(0,1fr);gap:34px}.cop .mp{height:82vw}
+}
+.mp line{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+
+/* reportage montato come un film: nero, un'immagine alla volta, la luce torna solo alla fine */
+body.film{--ink:#f1efea;--soft:#a5a19a;--red:#e8604f;background:#000}
+.film header,.film img{background:#000}
+.film .atto .show{--h:88svh;--sp:clamp(70px,17svh,190px)}
+.film .show .alta{--h:100svh}
+.cartello{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 var(--g)}
+.cartello h2{font-size:clamp(44px,8vw,132px);font-weight:600;letter-spacing:-.045em;line-height:.95}
+.cartello p{margin-top:22px;font-size:clamp(18px,1.6vw,24px);line-height:1.4;color:var(--soft);max-width:26em;text-wrap:balance}
+.film .atto+.atto{margin-top:clamp(70px,17svh,190px)}
+.film .luce{--ink:#0b0b0b;--soft:#5a5a5a;color:var(--ink);background:linear-gradient(#000,#fff 170svh);padding-bottom:clamp(80px,18svh,190px)}
+.film .luce .cartello{color:#f1efea;--soft:#b9b5ae}
+.film .luce img{background:#e6e6e6}
+.film .atto~.credit{padding-top:clamp(40px,8svh,80px);text-align:center}
+.film .next{margin-top:clamp(40px,6vw,90px)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.film .show>*{animation:affiora linear both;animation-timeline:view();animation-range:entry 5% entry 65%}
+.cartello>*{animation:cartello linear both;animation-timeline:view();animation-range:cover 12% cover 88%}
+}}
+@keyframes affiora{from{opacity:0}to{opacity:1}}
+@keyframes cartello{0%,100%{opacity:0}28%,68%{opacity:1}}
+@media(max-width:720px){.film .atto .show{--sp:16svh}.film .atto .pair{gap:16svh}.cartello{min-height:88svh}}
