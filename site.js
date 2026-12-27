@@ -163,7 +163,8 @@
       const m = innerHeight / 2;
       let a = 0, z = f.length;
       while (a < z) { const k = (a + z) >> 1; if (f[k].getBoundingClientRect().top <= m) a = k + 1; else z = k; }
-      const fine = f[f.length - 1].getBoundingClientRect().bottom < 0;
+      const cr = document.querySelector('.credit');
+      const fine = (cr || f[f.length - 1]).getBoundingClientRect().top < innerHeight;
       c.textContent = `${Math.max(1, a)} / ${f.length}  \u2191`;
       c.classList.toggle('on', a > 1 && !fine);
       clearTimeout(t);
@@ -172,4 +173,33 @@
     addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(agg); } }, { passive: true });
     c.onclick = () => scrollTo({ top: 0, behavior: 'instant' });
   }
+}
+{
+  // passaggio morbido: prima di cambiare pagina si segna la foto cliccata, che nella pagina nuova diventa l'apertura
+  const porte = [...document.querySelectorAll('.works a, a.next')];
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition || !e.activation?.entry) return;
+    const va = e.activation.entry.url?.split('#')[0];
+    const a = porte.find(x => x.href === va);
+    if (!a) return;
+    document.querySelectorAll('.open img, .works img, .next img').forEach(x => { x.style.viewTransitionName = 'none'; });
+    const x = a.querySelector('img');
+    x.style.viewTransitionName = 'foto'; x.style.opacity = 1;
+  });
+  addEventListener('pageshow', () => porte.forEach(a => { a.querySelector('img').style.opacity = ''; }));
+  // il reportage successivo si prepara prima: quando si arriva in fondo, o quando ci si passa sopra
+  const fatti = new Set();
+  const prepara = a => {
+    if (fatti.has(a.href) || navigator.connection?.saveData) return;
+    fatti.add(a.href);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = a.href;
+    document.head.append(l);
+    const x = a.querySelector('img'), i = new Image();
+    i.sizes = `(max-width:720px) 100vw, min(94vw, calc((100vh - 250px) * ${(x.getAttribute('width') / x.getAttribute('height')).toFixed(4)}))`;
+    i.srcset = x.srcset;
+  };
+  porte.forEach(a => ['pointerenter', 'touchstart', 'focus'].forEach(t => a.addEventListener(t, () => prepara(a), { passive: true })));
+  const n = document.querySelector('a.next');
+  if (n) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { prepara(n); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(n);
 }
