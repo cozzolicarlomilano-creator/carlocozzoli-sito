@@ -349,29 +349,32 @@ box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3
 .acque ol p.piu{grid-template-columns:minmax(0,1fr);column-gap:18px}.ro+.lato .piu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:720px){.mp .pic text{display:none}}
 
-/* Covid nel Nord Italia, su fondo nero: mappa ferma, tre passi */
-.nord .mp{-webkit-mask:none;mask:none}
-.nord .terra .qui{fill:#1f1e1c;stroke:#000;stroke-width:1}
-.nord .acc{opacity:0;transition:opacity .6s}.nord .mp.qui .acc.r{opacity:1}
-.nord .acc path{stroke:#000;stroke-width:.6}
-.nord .chiude path{fill:#a3473b}.nord .chiude .ch{fill:#5a2d27}.nord .rosse path{fill:#ff6b57}
-.nord .mai path{fill:none;stroke:#fff;stroke-width:1.3;stroke-dasharray:3 2}
-.nord .qui .rosse.r path{animation:appare .5s .2s both}.nord .qui .mai.r path{animation:appare .5s 1.2s both}.nord .qui .chiude.r path{animation:appare .8s 2.2s both}
-.nord .rosse path,.nord .mai path,.nord .chiude path{opacity:0}
-.nord .zona path{fill:#8f3d33}.nord .mp.qui .zona.c{opacity:.35}
-.nord .cerchi circle{fill:#ff6b57;fill-opacity:.7;stroke:#000;stroke-width:.4;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:fill-opacity .6s}
-.nord .cerchi.r circle,.nord .cerchi.c circle{transform:none;transition:transform .7s calc(.1s + var(--i)*18ms) cubic-bezier(.2,.8,.3,1),fill-opacity .6s}
-.nord .mp.qui .cerchi.c{opacity:1}.nord .cerchi.c circle{fill-opacity:.22}
-.nord .punti circle{fill:#f1efea;opacity:0}.nord .punti.r circle{opacity:1;transition:opacity .4s calc(.1s + var(--i)*6ms)}
-.nord .mp text{fill:#f1efea;font-weight:600;paint-order:stroke;stroke:#000b;stroke-width:.28em;stroke-linejoin:round}.nord .ci circle{fill:#f1efea}.nord .solo-t circle{display:none}
-.nord .piu span::after{background:#ff6b57}.nord small{font-size:.85em;color:var(--soft)}.nord em{font-style:normal;text-align:right}
-.nord .quando span{display:grid;grid-template-columns:4.7em 1fr;padding:9px 0;border-top:1px solid #35322d;line-height:1.35;animation:appare .5s calc(.2s + var(--i)*1s) both;opacity:0}
-.nord .tab span{display:grid;grid-template-columns:1.25fr .8fr 1.15fr;padding:7px 0;border-top:1px solid #35322d}.nord .tab .t{color:var(--soft);font-size:14px;border:0;padding:0}
-.nord .quando span::after,.nord .tab span::after{display:none}.nord .quando,.nord .tab{gap:0!important}
-.nord ol b{font-size:clamp(38px,4vw,62px)!important}
-@media(min-width:721px){.uno.nord ol{min-height:30em}}
-@media(prefers-reduced-motion:reduce){.nord *{transition:none!important;animation:none!important}.nord .rosse path,.nord .mai path,.nord .chiude path,.nord .quando span{opacity:1}}
-@media(max-width:720px){.uno.nord ol{grid-template-columns:repeat(3,auto);min-height:25em}.nord .uno .mp,.uno.nord .mp{height:74vw}}
+/* Covid nel Nord Italia: carta in bianco e nero da giornale, rosso solo per il virus */
+.nord{--v:#e5412d}.nord .mp{-webkit-mask:none;mask:none}
+.nord .terra .qui{fill:#2d2c2a;stroke:none}.nord .bordi{fill:none;stroke:#000;stroke-width:.9}
+.nord .acc{opacity:0;transition:opacity 1.1s ease-in-out}.nord .mp.qui .acc.r{opacity:1}
+.nord .chiude circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.nord .lombardia{fill:#e9e5dc}.nord .vicine{fill:#a19d94}.nord .italia{fill:#5b5853}
+.nord .qui .chiude.r circle{animation:cresce 3.4s 2s cubic-bezier(.45,.05,.4,1) both}.nord .qui .chiude.r .italia{animation-delay:3.6s}
+@keyframes cresce{to{transform:none}}
+.nord .rosse path{fill:var(--v);stroke:var(--v);stroke-width:.4}.nord .mai path{fill:none;stroke:var(--v);stroke-width:1.4}
+.nord .qui .mai.r path{animation:appare .9s 1.1s both}.nord .mai path{opacity:0}
+.nord .zona path{fill:#f3efe6;stroke:none}
+.nord .cerchi circle{fill:var(--v);stroke:var(--v);stroke-width:1;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:fill-opacity 1.1s,stroke-opacity 1.1s}
+.nord .cerchi.r circle,.nord .cerchi.c circle{transform:none;transition:transform 1.3s calc(.2s + var(--i)*22ms) cubic-bezier(.3,.7,.3,1),fill-opacity 1.1s,stroke-opacity 1.1s}
+.nord .mp.qui .cerchi.c{opacity:1}.nord .cerchi.c circle{fill-opacity:0;stroke-opacity:.75}
+.nord .punti circle{fill:#f3efe6;opacity:0}.nord .punti.r circle{opacity:1;transition:opacity .9s calc(.3s + var(--i)*8ms)}
+.nord .mp text{fill:#fff;font-weight:500;paint-order:stroke;stroke:#000;stroke-opacity:.55;stroke-width:.22em;stroke-linejoin:round}.nord .ci circle{fill:#fff}.nord .solo-t circle{display:none}
+.nord .qui .luoghi.r text{animation:scuro .8s 2.6s both}.nord .qui .luoghi.r circle{animation:scuro .8s 2.6s both}@keyframes scuro{to{fill:#111;stroke:#e9e5dc;stroke-opacity:.9}}
+.uno.nord ol p{font-size:20px;line-height:1.35;color:var(--soft)}.nord ol b{display:inline!important;font-size:inherit!important;letter-spacing:-.01em!important;line-height:inherit!important;color:var(--ink)}
+.uno.nord ol .piu{font-size:15.5px;color:var(--ink);gap:0!important;margin-top:0}.nord .piu i{font-weight:500}.nord .piu span::after{display:none}
+.nord small{font-size:1em;color:var(--soft)}.nord em{font-style:normal;text-align:right}
+.nord .piu span{display:grid;padding:8px 0;border-top:1px solid #3a3835;line-height:1.35}
+.nord .quando span{grid-template-columns:4.7em 1fr;animation:appare .9s calc(.2s + var(--i)*1.1s) both;opacity:0}
+.nord .tab span{grid-template-columns:1.25fr .8fr 1.15fr}.nord .tab .t{color:var(--soft);font-size:14px;border:0;padding:0 0 4px}
+@media(min-width:721px){.uno.nord ol{min-height:27.5em}}
+@media(prefers-reduced-motion:reduce){.nord *{transition:none!important;animation:none!important}.nord .chiude circle{transform:none}.nord .mai path,.nord .quando span{opacity:1}.nord .luoghi text{fill:#111;stroke:#e9e5dc;stroke-opacity:.9}}
+@media(max-width:720px){.uno.nord ol{grid-template-columns:repeat(3,auto);min-height:23em}.uno.nord .mp{height:74vw}.uno.nord ol p{font-size:18px}}
 
 /* fonti chiuse: resta una parola, l'elenco si apre toccandola */
 .fonti summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--red);font-weight:600}.fonti summary::after{content:"+";font-size:20px;font-weight:400;line-height:1}
@@ -379,20 +382,22 @@ box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3
 
 .ro+.lato .piu{column-gap:22px!important}
 @media(max-width:720px){.mp text.solo,.mp .solo text{display:none}}
-@media(max-width:720px){.uno.acque:not(.nord) ol{min-height:25em}}
 
-/* Romagna a mappa ferma: fiumi blu e un solo movimento lento, l'acqua che si allarga per tutta la durata */
+/* Romagna a mappa ferma: l'acqua si allarga dai fiumi senza scatti, per tutta la durata */
 .ro .esce path{stroke:#6f9bb0}.ro .esce .rotto{stroke:#2f6480}.ro .nf{fill:#2f6480}
 .mp.ro.qui .esce path{transition:stroke-dashoffset 1.6s calc(var(--i)*30ms) ease-in-out}
-.ro .onde{opacity:1!important}.mp.ro .onde path{opacity:0;animation:none}
-.mp.ro.qui .onde path{animation:onda 5s calc(1.4s + var(--i)*2.4s) linear both}
-.mp.ro.qui .onde .increspa{animation:appare 4s 22s both}
+.mp .spande{fill:none;vector-effect:none;stroke-width:0;stroke-linecap:round;stroke-linejoin:round}
+.spande.chiara{stroke:#c3d8e0;--w:27px}.spande.fronte{stroke:#8db8ca;--w:16.6px}.spande.piena{stroke:#4f8199;--w:15.4px}
+.mp.qui .spande{animation:spande 23s .6s cubic-bezier(.4,.12,.75,.9) both}.mp.qui .chiara{animation-duration:17s}
+@keyframes spande{to{stroke-width:var(--w)}}
+.ro .onde{opacity:1!important}.mp.ro .onde .increspa{opacity:0;animation:none}.mp.ro.qui .onde .increspa{animation:appare 5s 20s both}
 .mp.ro .corre{opacity:0}.mp.ro.qui .corre{opacity:1;transition:opacity 1.5s 1.4s}
 .ro .corre g path{animation-duration:2.6s}
 .ro .morti circle{opacity:0}.ro .morti.r circle{stroke:#fff;stroke-width:.09em;animation:appare .5s calc(.4s + var(--i)*.35s) both}
 .acque b[data-n]{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){.mp.ro.qui .onde path{animation:none;opacity:1}.ro .morti.r circle{animation:none;opacity:1}}
-@media(min-width:721px){.uno.acque:not(.nord) ol{min-height:36.8em}}
+@media(prefers-reduced-motion:reduce){.mp.qui .spande{animation:none;stroke-width:var(--w)}.mp.ro.qui .onde .increspa,.ro .morti.r circle{animation:none;opacity:1}}
+@media(min-width:721px){.uno.acque:not(.nord) ol{min-height:25em}}
+@media(max-width:720px){.uno.acque:not(.nord) ol{min-height:15.5em}}
 /* titoli dei capitoli vicini alle foto */
 .cartello{min-height:0;padding-block:clamp(26px,6svh,64px) clamp(22px,4.5svh,46px)}.cartello p{margin-top:14px}
 .film .atto+.atto{margin-top:clamp(20px,5svh,56px)}
