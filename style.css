@@ -374,3 +374,12 @@ box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3
 @media(min-width:721px){.uno.nord ol{min-height:38em}.nord ol button{min-height:38px;padding:5px 0}}
 @media(max-width:720px){.mp text.solo,.mp .solo text{display:none}}
 @media(max-width:720px){.uno.acque:not(.nord) ol{min-height:25em}}
+
+/* Romagna a mappa ferma: l'acqua si allarga una fascia dopo l'altra, da un dato al successivo */
+.ro .onde{opacity:1!important}.mp.ro .onde path{opacity:0;animation:none;transition:opacity .8s}
+.mp.ro.qui .onde path.r{opacity:1;animation:onda 2.6s calc(.3s + var(--i)*1.9s) ease-out both}
+.mp.ro.qui .onde .increspa.r{animation:appare 1.6s 4s both}
+.ro .morti.r circle{animation:appare .5s calc(.4s + var(--i)*.35s) both}.ro .morti circle{opacity:0}.ro .morti.r circle{stroke:#fff;stroke-width:.09em}
+.acque b[data-n]{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.mp.ro.qui .onde path.r{animation:none}.ro .morti.r circle{animation:none;opacity:1}}
+@media(min-width:721px){.uno.acque:not(.nord) ol{min-height:36.8em}}
