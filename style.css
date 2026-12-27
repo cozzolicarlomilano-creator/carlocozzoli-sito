@@ -324,3 +324,21 @@ box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3
 .acque ol{margin-top:14px}.acque ol b{display:block;font-size:clamp(40px,4.4vw,70px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
 @media(prefers-reduced-motion:reduce){.mp.qui .esce path{transition:none}}
 @media(max-width:720px){.acque .mp{height:86vw}.uno.acque ol{min-height:10.5em}}
+
+/* l'acqua che esce dai fiumi: fasce che si accendono dalla riva verso l'esterno, poi increspature */
+.mp .esce path{stroke-width:.075em}.mp .esce .rotto{stroke-width:.2em}
+.mp .onde,.mp .corre{opacity:0;transition:opacity .9s}.mp.qui .onde.r,.mp.qui .corre.r{opacity:1}
+.mp .onde path{fill:#4f8199;opacity:0}.mp.qui .onde.r path{animation:onda 1.9s calc(.5s + var(--i)*.5s) ease-out both}
+@keyframes onda{0%{opacity:0;fill:#d5e6ed}45%{opacity:1;fill:#a5c8d6}100%{opacity:1;fill:#4f8199}}
+.mp .onde .increspa{fill:url(#increspa)}.mp.qui .onde.r .increspa{animation:appare 1.6s 4.6s both}@keyframes appare{to{opacity:1}}
+.mp pattern path{fill:none;stroke:#fff;stroke-width:.8;opacity:.55}
+.mp .corre path{vector-effect:none;fill:none;stroke:#2f6480;stroke-width:.26em;stroke-linecap:round;stroke-linejoin:round}
+.mp .corre g path{stroke:#b9d7e3;stroke-width:.09em;stroke-dasharray:.012 .028;animation:scorre 1.3s linear infinite}
+.mp .sopra text{paint-order:stroke;stroke:#eae7e0;stroke-width:.3em;stroke-linejoin:round}
+@keyframes scorre{to{stroke-dashoffset:-.04}}
+.acque ol p.piu{display:none;margin-top:-6px}.acque ol [aria-current]+p+.piu{display:grid;gap:7px}
+.piu span{display:flex;justify-content:space-between;position:relative;padding-bottom:5px;font-variant-numeric:tabular-nums}.piu i{font-style:normal;font-weight:600}
+.piu span::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--q)*100%);background:#4f8199}
+.uno.acque ol{min-height:27em}
+@media(prefers-reduced-motion:reduce){.mp.qui .onde.r path{animation:none;opacity:1}.mp .onde .increspa{display:none}.mp .corre g path{animation:none}}
+@media(max-width:720px){.uno.acque ol{min-height:19.5em;grid-template-columns:repeat(4,auto);grid-template-rows:auto auto auto}.uno.acque ol p{width:0;min-width:100%}.uno.acque ol .piu{grid-row:3}.uno.acque ol button{font-size:14.5px;white-space:nowrap}}
