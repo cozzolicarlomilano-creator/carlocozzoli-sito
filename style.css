@@ -372,7 +372,8 @@ box-shadow:inset 0 1px 0 #57534d,inset 1px 0 0 #3c3935,0 2px 3px rgb(40 34 24/.3
 .nord .quando span{grid-template-columns:4.7em 1fr;animation:appare .9s calc(.2s + var(--i)*1.1s) both;opacity:0}
 @media(min-width:721px){.uno.nord ol{min-height:25.6em}}
 @media(prefers-reduced-motion:reduce){.nord *{transition:none!important;animation:none!important}.nord .chiude path,.nord .mai path,.nord .quando span{opacity:1}.nord .luoghi text{fill:#fff;stroke:#000;stroke-opacity:.6}}
-@media(max-width:720px){.uno.nord ol{grid-template-columns:repeat(3,auto);min-height:20em}.uno.nord .mp{height:74vw}.uno.nord ol p{font-size:18px}}
+@media(max-width:720px){.uno.nord ol{grid-template-columns:repeat(3,auto);min-height:0}.uno.nord .mp{height:74vw}.uno.nord ol button{font-size:14px}.uno.nord ol p{font-size:15px;margin-bottom:6px}.uno.nord ol .piu{font-size:13px}.uno.nord .piu span{padding:6px 0}.uno.nord .fonti{margin-top:0;font-size:13px}.uno.nord h2{font-size:21px}
+.film .cartello h2{font-size:36px}.film .cartello p{font-size:16px;margin-top:14px}.film .atto:has(.nord)+.atto{margin-top:0}.film .atto:has(.nord)+.atto .cartello{min-height:0;padding-block:72px 64px}}
 
 /* fonti chiuse: resta una parola, l'elenco si apre toccandola */
 .fonti summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--red);font-weight:600}.fonti summary::after{content:"+";font-size:20px;font-weight:400;line-height:1}
